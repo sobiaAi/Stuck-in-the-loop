@@ -16,6 +16,7 @@ from .loader import TranscriptError
 from .report import TIPS
 
 PAGE = Path(__file__).with_name("page.html")
+STATIC = Path(__file__).with_name("static")
 MAX_BYTES = 50 * 1024 * 1024
 
 
@@ -79,6 +80,10 @@ class _Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("/", "/index.html"):
             self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+        elif self.path.startswith("/static/") and self.path[len("/static/"):] in {
+            f.name for f in STATIC.glob("*.png")
+        }:
+            self._send(200, (STATIC / self.path[len("/static/"):]).read_bytes(), "image/png")
         else:
             self._send(404, b"not found", "text/plain")
 

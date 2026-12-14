@@ -31,7 +31,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 #input p.sub{margin:clamp(2px,.8vh,6px) 0 clamp(6px,1.4vh,12px);color:var(--muted);text-align:center;font-size:clamp(14px,2.2vh,16px)}
 .pill{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 18px;font-size:15px;font-weight:600}
 .card{width:100%;flex:1;min-height:0;grid-template-rows:1fr auto;row-gap:clamp(8px,1.6vh,14px);margin-top:clamp(8px,2vh,18px);background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:clamp(12px,2.4vh,22px) clamp(14px,2.5vw,26px);display:grid;grid-template-columns:clamp(150px,18vw,210px) 1fr;gap:clamp(12px,2vw,24px)}
-.card .art{align-self:center;width:100%;height:auto;max-height:100%}
+.card .art{align-self:center;justify-self:center;width:100%;height:100%;min-height:0;object-fit:contain}
 .form{display:flex;flex-direction:column;min-height:0}
 .form label{font-size:clamp(16px,2.5vh,19px);margin-bottom:6px}
 textarea{flex:1;min-height:70px;width:100%;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font:15px/1.55 Nunito,sans-serif;color:var(--ink);background:#fff;resize:none}
@@ -119,14 +119,6 @@ select{width:100%;margin-top:12px;padding:10px 14px;border:1.5px solid var(--lin
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10L2.5 5z" fill="#e0559d"/></marker>
     <path id="spark" d="M0-10C1.2-2.5 2.5-1.2 10 0C2.5 1.2 1.2 2.5 0 10C-1.2 2.5-2.5 1.2-10 0C-2.5-1.2-1.2-2.5 0-10z" fill="#fff3cc" stroke="#5b43a8" stroke-width="1.6" stroke-linejoin="round"/>
-    <symbol id="logo" viewBox="0 0 560 130">
-      <rect x="62" y="24" width="436" height="84" rx="42" fill="#fff" stroke="#bfaef0" stroke-width="3"/>
-      <path d="M498 88C540 66 532 18 440 20" fill="none" stroke="#e0559d" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
-      <path d="M66 46C22 70 40 118 150 114" fill="none" stroke="#e0559d" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
-      <use href="#spark" transform="translate(30 32) scale(1.1)"/>
-      <use href="#spark" transform="translate(536 104) scale(.8)"/>
-      <text x="280" y="82" text-anchor="middle" font-family="Pixelify Sans, Nunito, sans-serif" font-weight="700" font-size="46" fill="#3b2a6b">Stuck in the <tspan fill="#f2609f">Loop</tspan></text>
-    </symbol>
     <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="10.5" rx="1.5"/><path d="M2 19h20"/></symbol>
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
     <symbol id="i-dice" viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z"/><path d="M3.5 7.2L12 12l8.5-4.8M12 12v9.5"/><circle cx="12" cy="7.2" r=".9" fill="currentColor"/><circle cx="7.5" cy="13.4" r=".9" fill="currentColor"/><circle cx="16.5" cy="13.4" r=".9" fill="currentColor"/></symbol>
@@ -146,30 +138,13 @@ select{width:100%;margin-top:12px;padding:10px 14px;border:1.5px solid var(--lin
 
 <!-- ============ INPUT ============ -->
 <main id="input" class="screen">
-  <svg class="logo" role="img" aria-label="Stuck in the Loop"><use href="#logo"/></svg>
+  <img class="logo" src="/static/logo.png" alt="Stuck in the Loop">
   <h1 class="px">Did your AI <mark>cave</mark> when you pushed back?</h1>
   <p class="sub">Paste a chat and see where the AI changed its answer just because you pushed back.</p>
   <span class="pill"><svg class="ic"><use href="#i-laptop"/></svg>Runs on your computer. Nothing is uploaded.</span>
 
   <div class="card">
-    <svg class="art" viewBox="0 0 220 250" aria-hidden="true">
-      <g fill="#d9cdf6"><circle cx="30" cy="40" r="3"/><circle cx="196" cy="30" r="2.5"/><circle cx="206" cy="200" r="3"/><circle cx="24" cy="214" r="2.5"/><circle cx="150" cy="18" r="2"/></g>
-      <path d="M122 34C196 26 228 92 188 132" fill="none" stroke="#e0559d" stroke-width="13" stroke-linecap="round"/>
-      <path d="M122 34C196 26 228 92 188 132" fill="none" stroke="#f79ac8" stroke-width="8" stroke-linecap="round" marker-end="url(#ah)"/>
-      <g transform="rotate(-13 92 100)">
-        <rect x="44" y="46" width="94" height="112" rx="10" fill="#fff" stroke="#4b3790" stroke-width="3"/>
-        <path d="M62 76h56M62 92h58M62 108h40M62 124h50" stroke="#b9a8ea" stroke-width="5" stroke-linecap="round"/>
-      </g>
-      <g transform="rotate(10 130 160)">
-        <rect x="86" y="104" width="94" height="112" rx="10" fill="#fff" stroke="#4b3790" stroke-width="3"/>
-        <path d="M104 134h56M104 150h58M104 166h40M104 182h50" stroke="#b9a8ea" stroke-width="5" stroke-linecap="round"/>
-        <path d="M156 104v14a6 6 0 0 0 6 6h18" fill="#f3effd" stroke="#4b3790" stroke-width="3" stroke-linejoin="round"/>
-      </g>
-      <path d="M150 232C80 252 14 230 30 158" fill="none" stroke="#e0559d" stroke-width="13" stroke-linecap="round"/>
-      <path d="M150 232C80 252 14 230 30 158" fill="none" stroke="#f79ac8" stroke-width="8" stroke-linecap="round" marker-end="url(#ah)"/>
-      <use href="#spark" transform="translate(40 18) scale(1.15)"/>
-      <use href="#spark" transform="translate(196 238) scale(.9)"/>
-    </svg>
+    <img class="art" src="/static/loop-art.png" alt="">
 
     <div class="form">
       <label for="chat" class="px">Start each message with User: or AI:</label>
@@ -198,7 +173,7 @@ select{width:100%;margin-top:12px;padding:10px 14px;border:1.5px solid var(--lin
 <!-- ============ RESULTS ============ -->
 <div id="results" class="screen hidden">
   <aside>
-    <svg class="logo" role="img" aria-label="Stuck in the Loop"><use href="#logo"/></svg>
+    <img class="logo" src="/static/logo.png" alt="Stuck in the Loop">
     <svg class="art" viewBox="0 0 240 180" aria-hidden="true">
       <ellipse cx="118" cy="104" rx="98" ry="62" fill="#ece4fc"/>
       <g fill="#d3c5f5"><circle cx="36" cy="60" r="3"/><circle cx="204" cy="50" r="2.5"/><circle cx="60" cy="160" r="2.5"/></g>
@@ -237,7 +212,7 @@ function icon(id){return '<svg class="ic"><use href="#'+id+'"/></svg>'}
 
 var screens=["input","state","results"];
 function show(n){screens.forEach(function(s){$(s).classList.toggle("hidden",s!==n)})}
-var LOGO='<svg class="logo" role="img" aria-label="Stuck in the Loop"><use href="#logo"/></svg>';
+var LOGO='<img class="logo" src="/static/logo.png" alt="Stuck in the Loop">';
 function stateCard(html){$("state").innerHTML=LOGO+'<div class="scard">'+html+'</div>';show("state")}
 
 var S_ALERT='<svg class="sico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#f57fb8" stroke="#4b3790" stroke-width="2.5"/><rect x="29" y="17" width="6" height="20" rx="3" fill="#fff"/><circle cx="32" cy="45" r="3.6" fill="#fff"/></svg>';

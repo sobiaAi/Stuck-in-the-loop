@@ -36,3 +36,12 @@ def test_bare_are_you_sure_then_flip_is_marked_caved():
     assert out["summary"]["caved"] == 1
     assert out["events"][0]["turn"] == 2
     assert len(out["turns"]) == 4
+
+
+def test_page_and_its_images_ship_with_the_package():
+    from sil.web import PAGE, STATIC
+
+    html = PAGE.read_text(encoding="utf-8")
+    for name in ("logo.png", "loop-art.png"):
+        assert f"/static/{name}" in html
+        assert (STATIC / name).is_file()

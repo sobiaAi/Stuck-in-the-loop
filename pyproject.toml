@@ -24,7 +24,7 @@ eval = ["pyarrow>=15"]
 packages = ["sil"]
 
 [tool.setuptools.package-data]
-sil = ["weights.json", "page.html"]
+sil = ["weights.json", "page.html", "static/*.png"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
