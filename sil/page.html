@@ -171,7 +171,9 @@ async function run(conversation) {
     show(data);
   } catch (e) {
     $("out").replaceChildren();
-    say("Couldn't reach sil. Is `python -m sil serve` still running?");
+    say(location.protocol.startsWith("http")
+      ? "Couldn't reach sil. Is `python -m sil serve` still running?"
+      : "This is the page file on its own. Run `python -m sil serve` and use the page it opens (http://127.0.0.1:8765).");
   } finally {
     $("go").disabled = false; $("go").textContent = "Check my chat";
   }
