@@ -49,6 +49,16 @@ pushback: 1 turn (1 with no new information), 1 caved, 0 circling
 It also saves a chart (`--out chart.png`) with the pushback probability of
 every user turn on top.
 
+### Web page
+
+```bash
+python -m sil serve
+```
+
+This opens a small page at `http://127.0.0.1:8765`. Paste a chat or choose an
+export file, and it shows the conversation with the caving and circling turns
+marked. It runs on your machine and nothing is uploaded.
+
 ## How it works
 
 Every user turn that answers an AI turn is an event. Two questions decide

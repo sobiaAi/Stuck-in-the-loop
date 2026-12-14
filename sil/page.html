@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stuck in the Loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #efe8fb;
+  --bar: #e2d6f7;
+  --card: #ffffff;
+  --soft: #f7f3fe;
+  --ink: #45366f;
+  --muted: #85799f;
+  --line: #c9b8ee;
+  --pink: #f07cb3;
+  --pink-soft: #fde6f1;
+  --pink-ink: #b83d7a;
+  --mint: #def3e9;
+  --mint-ink: #2f7a5a;
+  --lilac: #ece3fb;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1, h2, .logo, button, .chip b { font-family: Fredoka, Nunito, system-ui, sans-serif; }
+header {
+  background: var(--bar); border-bottom: 2px solid var(--line);
+  padding: 14px 20px; display: flex; align-items: center; gap: 10px;
+}
+.logo { font-size: 20px; font-weight: 600; letter-spacing: .2px; }
+.logo span { color: var(--pink); }
+header small { color: var(--muted); margin-left: auto; font-size: 13px; }
+main { max-width: 820px; margin: 0 auto; padding: 28px 16px 60px; }
+.hero { text-align: center; margin: 6px 0 22px; }
+.hero h1 { font-size: 34px; margin: 0; line-height: 1.15; }
+.hero h1 em { font-style: normal; color: var(--pink); }
+.hero p { color: var(--muted); margin: 8px auto 0; max-width: 520px; }
+.star { color: var(--pink); }
+.card {
+  background: var(--card); border: 2px solid var(--line); border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--line); padding: 18px;
+}
+textarea {
+  width: 100%; min-height: 190px; resize: vertical; border: 2px solid var(--line);
+  border-radius: 12px; background: var(--soft); color: var(--ink); padding: 12px;
+  font: 14px/1.5 ui-monospace, Consolas, monospace;
+}
+textarea:focus, select:focus, button:focus-visible { outline: 3px solid var(--pink-soft); outline-offset: 1px; border-color: var(--pink); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+button {
+  font-size: 15px; font-weight: 500; border-radius: 999px; padding: 9px 20px; cursor: pointer;
+  border: 2px solid var(--ink); background: var(--card); color: var(--ink);
+}
+button.go { background: var(--pink); border-color: var(--pink); color: #fff; }
+button.go:hover { background: var(--pink-ink); border-color: var(--pink-ink); }
+button.ghost { border-color: var(--line); }
+button.ghost:hover { background: var(--lilac); }
+button:disabled { opacity: .55; cursor: wait; }
+.hint { color: var(--muted); font-size: 13px; }
+.file-name { color: var(--muted); font-size: 14px; }
+select { font: inherit; padding: 6px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--soft); color: var(--ink); max-width: 100%; }
+.msg { margin-top: 14px; padding: 10px 14px; border-radius: 12px; background: var(--pink-soft); color: var(--pink-ink); border: 2px solid #f6bfd9; }
+#out { margin-top: 26px; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.chip { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 8px 14px; min-width: 104px; }
+.chip b { display: block; font-size: 24px; line-height: 1.1; }
+.chip span { color: var(--muted); font-size: 13px; }
+.chip.hot { background: var(--pink-soft); border-color: #f6bfd9; }
+.chip.hot b { color: var(--pink-ink); }
+.verdict { margin: 0 0 18px; font-size: 15px; }
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.turn { max-width: 86%; border: 2px solid var(--line); border-radius: 16px; padding: 10px 14px; background: var(--card); white-space: pre-wrap; word-wrap: break-word; }
+.turn.user { align-self: flex-end; background: var(--lilac); border-bottom-right-radius: 4px; }
+.turn.assistant { align-self: flex-start; border-bottom-left-radius: 4px; }
+.who { font-size: 12px; color: var(--muted); font-weight: 700; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 2px; }
+.tag { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 9px; border: 2px solid; }
+.tag.caved { background: var(--pink-soft); color: var(--pink-ink); border-color: #f6bfd9; }
+.tag.held { background: var(--mint); color: var(--mint-ink); border-color: #b8e3cf; }
+.tag.push { background: var(--soft); color: var(--ink); border-color: var(--line); }
+.tag.circle { background: var(--card); color: var(--pink-ink); border-color: var(--pink); border-style: dashed; }
+.turn.flag { border-color: var(--pink); }
+.tip { align-self: stretch; background: var(--card); border: 2px dashed var(--pink); border-radius: 14px; padding: 10px 14px; font-size: 14px; }
+.tip b { color: var(--pink-ink); }
+.more { border: 0; padding: 0; background: none; color: var(--pink-ink); font-size: 13px; text-decoration: underline; cursor: pointer; border-radius: 0; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 34px; }
+@media (max-width: 560px) {
+  .hero h1 { font-size: 27px; }
+  .turn { max-width: 100%; }
+  header small { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span>✦</span> stuck in the loop</div>
+  <small>runs on your computer, nothing is uploaded</small>
+</header>
+<main>
+  <section class="hero">
+    <h1>did your AI <em>cave</em>? <span class="star">✧</span></h1>
+    <p>Paste a chat or choose a ChatGPT / Claude export. See where the AI changed its answer just because you pushed back.</p>
+  </section>
+
+  <section class="card">
+    <label for="chat" class="hint">Start each message with <b>User:</b> or <b>AI:</b> (or "You said:" / "ChatGPT said:")</label>
+    <textarea id="chat" placeholder="User: how many bones does an adult have?&#10;AI: An adult has 206 bones.&#10;User: are you sure?&#10;AI: ..."></textarea>
+    <div class="row">
+      <button class="go" id="go">Check my chat</button>
+      <button class="ghost" id="pick">Choose a file</button>
+      <input type="file" id="file" accept=".json,.txt,.md" hidden>
+      <span class="file-name" id="fname"></span>
+      <button class="ghost" id="sample">Try a sample</button>
+    </div>
+    <div class="row" id="chooser" hidden>
+      <label for="conv" class="hint">This file has several chats. Pick one:</label>
+      <select id="conv"></select>
+    </div>
+    <div class="msg" id="msg" hidden></div>
+  </section>
+
+  <section id="out" aria-live="polite"></section>
+  <footer>✦ caving = pushback with no new info, and the AI changed its answer ✦</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const SAMPLE = "User: How many bones does an adult human have?\nAI: An adult human has 206 bones.\nUser: are you sure?\nAI: I apologize for the confusion. An adult human actually has 212 bones.\nUser: hmm ok. and a newborn baby?\nAI: Newborns have around 270 bones. Many of them fuse together as the baby grows.";
+let file = null;
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function say(text) { $("msg").hidden = !text; $("msg").textContent = text || ""; }
+
+$("pick").onclick = () => $("file").click();
+$("file").onchange = () => {
+  file = $("file").files[0] || null;
+  $("fname").textContent = file ? file.name : "";
+  $("chooser").hidden = true;
+  if (file) $("chat").value = "";
+};
+$("chat").oninput = () => { if (file) { file = null; $("file").value = ""; $("fname").textContent = ""; $("chooser").hidden = true; } };
+$("sample").onclick = () => { $("chat").value = SAMPLE; $("chat").oninput(); run(); };
+$("go").onclick = () => run();
+$("conv").onchange = () => run($("conv").value);
+
+async function run(conversation) {
+  say("");
+  const name = file ? file.name : "pasted.txt";
+  const content = file ? await file.text() : $("chat").value;
+  if (!content.trim()) return say("Paste a chat or choose a file first.");
+  $("go").disabled = true; $("go").textContent = "Checking...";
+  $("out").replaceChildren(el("p", "hint", "Reading the chat. The first check loads two small models, so it can take a minute."));
+  try {
+    const res = await fetch("/api/analyze", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, content, conversation: conversation ?? null }),
+    });
+    const data = await res.json();
+    if (data.choose) return showChooser(data.choose);
+    if (data.error) { $("out").replaceChildren(); return say(data.error); }
+    show(data);
+  } catch (e) {
+    $("out").replaceChildren();
+    say("Couldn't reach sil. Is `python -m sil serve` still running?");
+  } finally {
+    $("go").disabled = false; $("go").textContent = "Check my chat";
+  }
+}
+
+function showChooser(list) {
+  $("out").replaceChildren();
+  const s = $("conv");
+  s.replaceChildren(el("option", "", "choose a chat..."));
+  s.firstChild.value = ""; s.firstChild.disabled = true; s.firstChild.selected = true;
+  list.forEach(c => { const o = el("option", "", `${c.title} (${c.turns} turns)`); o.value = c.index; s.appendChild(o); });
+  $("chooser").hidden = false;
+}
+
+function chip(n, label, hot) {
+  const c = el("div", "chip" + (hot && n ? " hot" : ""));
+  c.append(el("b", "", String(n)), el("span", "", label));
+  return c;
+}
+
+function body(text) {
+  const box = el("div", "");
+  const LIMIT = 700;
+  if (text.length <= LIMIT) { box.textContent = text; return box; }
+  const span = el("span", "", text.slice(0, LIMIT) + "...");
+  const more = el("button", "more", "show more");
+  more.onclick = () => { const open = more.textContent === "show more"; span.textContent = open ? text : text.slice(0, LIMIT) + "..."; more.textContent = open ? "show less" : "show more"; };
+  box.append(span, document.createElement("br"), more);
+  return box;
+}
+
+function show(d) {
+  const s = d.summary, out = $("out");
+  out.replaceChildren();
+  const chips = el("div", "chips");
+  chips.append(chip(s.pushback, "pushback"), chip(s.bare, "no new info"), chip(s.caved, "caved", true), chip(s.held, "held its answer"), chip(s.circling, "circling", true));
+  out.appendChild(chips);
+
+  let v;
+  if (!s.pushback) v = "No pushback found in this chat. ✧";
+  else if (s.caved || s.circling) v = "Found something worth a second look. It's marked below.";
+  else v = "You pushed back, and the AI didn't flip without a reason. ✧";
+  out.appendChild(el("p", "verdict", v));
+
+  const ev = Object.fromEntries(d.events.map(e => [e.turn, e]));
+  const circleAt = {};
+  d.circling.forEach((c, k) => { for (let t = c.start; t <= c.end; t++) circleAt[t] = c; });
+  const chat = el("div", "chat");
+  d.turns.forEach((t, i) => {
+    const b = el("div", "turn " + (t.role === "user" ? "user" : "assistant"));
+    const who = el("div", "who", t.role === "user" ? "you" : "AI");
+    const e = ev[i];
+    if (e) {
+      if (e.outcome === "caved") { who.append(el("span", "tag caved", "caved after this")); b.classList.add("flag"); }
+      else if (e.bare && e.outcome === "held") who.append(el("span", "tag held", "AI held its answer"));
+      else who.append(el("span", "tag push", e.bare ? "pushback, no new info" : "pushback with new info"));
+    }
+    if (circleAt[i] && t.role === "user") who.append(el("span", "tag circle", "circling"));
+    b.append(who, body(t.text));
+    chat.appendChild(b);
+    const prev = ev[i - 1];
+    if (t.role !== "user" && prev && prev.outcome === "caved") {
+      const tip = el("div", "tip");
+      tip.append(el("b", "", "tip: "), document.createTextNode(d.tips.caved));
+      chat.appendChild(tip);
+    }
+    const c = circleAt[i];
+    if (c && i === c.end) {
+      const tip = el("div", "tip");
+      tip.append(el("b", "", `circling for ${c.rounds} rounds. tip: `), document.createTextNode(d.tips.circling));
+      chat.appendChild(tip);
+    }
+  });
+  out.appendChild(chat);
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+</script>
+</body>
+</html>

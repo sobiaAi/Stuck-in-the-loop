@@ -3,6 +3,7 @@ python -m sil analyze CHAT [--goal TEXT] [--conversation N|TITLE] [--out chart.p
 python -m sil list CHAT
 python -m sil sample-wildchat SHARD.parquet [--n 60] [--seed 7]
 python -m sil evaluate [EVAL_DIR] [--split calibration|test]
+python -m sil serve [--port 8765]
 """
 
 from __future__ import annotations
@@ -134,6 +135,13 @@ def _cmd_evaluate(args) -> int:
     return 0
 
 
+def _cmd_serve(args) -> int:
+    from .web import serve
+
+    serve(args.port, open_browser=not args.no_browser)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="sil",
@@ -179,11 +187,16 @@ def main(argv: list[str] | None = None) -> int:
     ev.add_argument("--config", default=None)
     ev.add_argument("-v", "--verbose", action="store_true", help="Show every chat")
 
+    srv = sub.add_parser("serve", help="Open the local web page")
+    srv.add_argument("--port", type=int, default=8765)
+    srv.add_argument("--no-browser", action="store_true", help="Don't open a browser tab")
+
     args = parser.parse_args(argv)
     handlers = {
         "list": _cmd_list,
         "analyze": _cmd_analyze,
         "sample-wildchat": _cmd_sample,
         "evaluate": _cmd_evaluate,
+        "serve": _cmd_serve,
     }
     return handlers[args.command](args)
