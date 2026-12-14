@@ -23,11 +23,10 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- input ---------- */
-#input{max-width:900px;margin:0 auto;padding:clamp(10px,2.6vh,28px) 20px clamp(12px,3vh,28px);display:flex;flex-direction:column;align-items:center}
+#input{max-width:1240px;margin:0 auto;padding:clamp(8px,2vh,22px) clamp(16px,3vw,40px) clamp(28px,7vh,72px);display:flex;flex-direction:column;align-items:center}
 .logo{display:block;height:auto}
 #input .logo{width:min(600px,88vw,82vh)}
-.tagline{margin:clamp(2px,1vh,8px) 0 0;font-size:clamp(16px,2.6vh,19px);color:var(--muted);text-align:center}
-.card{width:100%;flex:1;min-height:0;margin-top:clamp(10px,2.4vh,22px);background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:clamp(14px,2.6vh,24px) clamp(16px,2.6vw,28px);display:flex;flex-direction:column}
+.card{width:100%;flex:1;min-height:0;margin-top:clamp(6px,1.6vh,16px);background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:clamp(14px,2.6vh,24px) clamp(16px,2.6vw,28px);display:flex;flex-direction:column}
 .card label{font-size:clamp(16px,2.5vh,18px);margin-bottom:8px}
 textarea{flex:1;min-height:80px;width:100%;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font:15px/1.55 Nunito,sans-serif;color:var(--ink);background:#fff;resize:none}
 textarea::placeholder{color:#9a8fbb}
@@ -142,7 +141,6 @@ select{width:100%;margin-top:12px;padding:10px 14px;border:1.5px solid var(--lin
 <!-- ============ INPUT ============ -->
 <main id="input" class="screen">
   <img class="logo" src="/static/logo.png" alt="Stuck in the Loop">
-  <p class="tagline">Paste a chat. See where the AI changed its answer just because you pushed back.</p>
 
   <div class="card">
     <label for="chat" class="px">Start each message with User: or AI:</label>
