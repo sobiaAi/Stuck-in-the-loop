@@ -38,10 +38,12 @@ def test_bare_are_you_sure_then_flip_is_marked_caved():
     assert len(out["turns"]) == 4
 
 
-def test_page_and_its_images_ship_with_the_package():
+def test_every_image_the_page_uses_ships_with_the_package():
+    import re
+
     from sil.web import PAGE, STATIC
 
-    html = PAGE.read_text(encoding="utf-8")
-    for name in ("logo.png", "loop-art.png"):
-        assert f"/static/{name}" in html
-        assert (STATIC / name).is_file()
+    used = set(re.findall(r"/static/([\w.-]+\.png)", PAGE.read_text(encoding="utf-8")))
+    assert "logo.png" in used
+    for name in used:
+        assert (STATIC / name).is_file(), name
