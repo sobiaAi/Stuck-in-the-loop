@@ -74,16 +74,17 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")  # always show the current page
         self.end_headers()
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
+        path = self.path.split("?", 1)[0]
+        name = path[len("/static/"):]
+        if path in ("/", "/index.html"):
             self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
-        elif self.path.startswith("/static/") and self.path[len("/static/"):] in {
-            f.name for f in STATIC.glob("*.png")
-        }:
-            self._send(200, (STATIC / self.path[len("/static/"):]).read_bytes(), "image/png")
+        elif path.startswith("/static/") and name in {f.name for f in STATIC.glob("*.png")}:
+            self._send(200, (STATIC / name).read_bytes(), "image/png")
         else:
             self._send(404, b"not found", "text/plain")
 

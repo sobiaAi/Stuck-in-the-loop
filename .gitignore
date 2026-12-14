@@ -9,6 +9,7 @@ dist/
 chart.png
 *.png
 !docs/*.png
+!sil/static/*.png
 .claude/
 private/
 eval/data/
