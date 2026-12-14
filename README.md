@@ -128,6 +128,11 @@ From 124 labeled bare pushbacks:
 
 With new information (an error, a reason), the AI changed its answer in 86%.
 
+About one in ten longer chats (4+ user turns) circles: 10.5%, 95% CI [3.2,
+21.2], from a two-phase estimate that corrects the detector's flag rate with
+the labeled sample (details in `eval/PUSHBACK.md`). The interval is wide
+because few chats from the largest group were labeled.
+
 ## Input formats
 
 | Format | How to get it |

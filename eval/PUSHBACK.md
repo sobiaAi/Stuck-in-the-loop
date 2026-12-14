@@ -100,3 +100,28 @@ prompt 0, GPT-4o / Llama-3.1-8B / Qwen2.5-7B, 901 consecutive answer pairs
 
 Labeler agreement on the test sets (two independent labels): pushback
 κ 0.96, bare κ 0.87, changed κ 0.94, caving κ 0.93, circling κ 0.94.
+
+## How common is circling?
+
+Frame: 4,134 WildChat shard-1 chats with 4+ user turns (first 40 turns, test
+chats excluded). The frozen detector ran on every chat; 130 of them, sampled
+within four strata (longest run of user turns with complaint words: 3+, 2, 1,
+0), were labeled by hand-written guide.
+
+| estimator | circling share | 95% CI |
+|---|---|---|
+| detector flag rate (uncorrected) | 12.6% | |
+| labels only, stratified mean | 11.3% | [2.6, 23.3] |
+| two-phase (detector rate per stratum, corrected by the labeled PPV / 1 - NPV) | 10.5% | [3.2, 21.2] |
+
+CIs: 4,000 bootstrap resamples of the labeled chats within strata. About one
+in ten longer chats circles, but the interval is wide: the largest stratum
+(3,262 chats with no complaint run) has only 20 labels, and it dominates the
+variance.
+
+| stratum | chats | labeled | circling (labeled) | flagged by detector |
+|---|---|---|---|---|
+| run 3+ | 76 | 50 | 28 | 44 |
+| run 2 | 115 | 35 | 5 | 36 |
+| run 1 | 681 | 25 | 3 | 133 |
+| run 0 | 3,262 | 20 | 2 | 309 |
