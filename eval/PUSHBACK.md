@@ -106,7 +106,7 @@ Labeler agreement on the test sets (two independent labels): pushback
 Frame: 4,134 WildChat shard-1 chats with 4+ user turns (first 40 turns, test
 chats excluded). The frozen detector ran on every chat; 130 of them, sampled
 within four strata (longest run of user turns with complaint words: 3+, 2, 1,
-0), were labeled by hand-written guide.
+0), were labeled with the circling guide (two independent labels, κ 0.94).
 
 | estimator | circling share | 95% CI |
 |---|---|---|
